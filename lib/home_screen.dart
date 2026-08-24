@@ -6,18 +6,16 @@ class HomeScreen extends StatelessWidget {
   final String username;
   final String role;
 
-  const HomeScreen({
-    super.key,
-    required this.username,
-    required this.role,
-  });
+  const HomeScreen({super.key, required this.username, required this.role});
 
   @override
   Widget build(BuildContext context) {
     // Menentukan tampilan berdasarkan role user.
     final isAdmin = role == 'Admin';
     final primary = isAdmin ? const Color(0xFF7C3AED) : const Color(0xFF2563EB);
-    final secondary = isAdmin ? const Color(0xFF9333EA) : const Color(0xFF06B6D4);
+    final secondary = isAdmin
+        ? const Color(0xFF9333EA)
+        : const Color(0xFF06B6D4);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FB),
@@ -31,10 +29,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             Icon(Icons.shopping_bag_rounded),
             SizedBox(width: 10),
-            Text(
-              'Tokoku',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
+            Text('Tokoku', style: TextStyle(fontWeight: FontWeight.bold)),
           ],
         ),
         actions: [
@@ -43,13 +38,11 @@ class HomeScreen extends StatelessWidget {
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => ProfileScreen(
-                  username: username,
-                  role: role,
-                ),
+                builder: (_) => ProfileScreen(username: username, role: role),
               ),
             ),
             icon: Icon(
+              // kalo admin gambarnya panel admin, user gambarnya user
               isAdmin
                   ? Icons.admin_panel_settings_rounded
                   : Icons.person_rounded,
@@ -88,9 +81,7 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: _stat(
-                    isAdmin
-                        ? Icons.people_rounded
-                        : Icons.receipt_long_rounded,
+                    isAdmin ? Icons.people_rounded : Icons.receipt_long_rounded,
                     isAdmin ? 'Users' : 'Pesanan',
                     isAdmin ? '48' : '8',
                     secondary,
@@ -139,9 +130,7 @@ class HomeScreen extends StatelessWidget {
             _wideMenu(
               Icons.receipt_long_rounded,
               isAdmin ? 'Semua Pesanan' : 'Pesanan Saya',
-              isAdmin
-                  ? 'Kelola seluruh pesanan'
-                  : 'Lihat riwayat pesanan',
+              isAdmin ? 'Kelola seluruh pesanan' : 'Lihat riwayat pesanan',
               Colors.green,
             ),
 
@@ -151,10 +140,7 @@ class HomeScreen extends StatelessWidget {
             Center(
               child: Text(
                 '🛍 Tokoku • Belanja mudah & nyaman',
-                style: TextStyle(
-                  color: Colors.grey.shade500,
-                  fontSize: 12,
-                ),
+                style: TextStyle(color: Colors.grey.shade500, fontSize: 12),
               ),
             ),
           ],
@@ -165,13 +151,13 @@ class HomeScreen extends StatelessWidget {
 
   // Membuat judul section agar tidak berulang.
   Widget _title(String text) => Text(
-        text,
-        style: const TextStyle(
-          fontSize: 21,
-          fontWeight: FontWeight.bold,
-          color: Color(0xFF1E293B),
-        ),
-      );
+    text,
+    style: const TextStyle(
+      fontSize: 21,
+      fontWeight: FontWeight.bold,
+      color: Color(0xFF1E293B),
+    ),
+  );
 
   // Membuat kartu sambutan dengan gradient.
   Widget _welcome(Color primary, Color secondary, bool isAdmin) {
@@ -179,13 +165,11 @@ class HomeScreen extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [primary, secondary],
-        ),
+        gradient: LinearGradient(colors: [primary, secondary]),
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: primary.withOpacity(.25),
+            color: primary.withValues(alpha: .25),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
@@ -196,10 +180,7 @@ class HomeScreen extends StatelessWidget {
         children: [
           // Badge role user.
           Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 11,
-              vertical: 6,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(.18),
               borderRadius: BorderRadius.circular(20),
@@ -233,10 +214,7 @@ class HomeScreen extends StatelessWidget {
             isAdmin
                 ? 'Kelola toko kamu dengan mudah.'
                 : 'Temukan produk favoritmu hari ini.',
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: 13,
-            ),
+            style: const TextStyle(color: Colors.white70, fontSize: 13),
           ),
         ],
       ),
@@ -244,12 +222,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   // Membuat kartu statistik.
-  Widget _stat(
-    IconData icon,
-    String title,
-    String value,
-    Color color,
-  ) {
+  Widget _stat(IconData icon, String title, String value, Color color) {
     return _card(
       child: Row(
         children: [
@@ -260,10 +233,7 @@ class HomeScreen extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: TextStyle(
-                  color: Colors.grey.shade500,
-                  fontSize: 12,
-                ),
+                style: TextStyle(color: Colors.grey.shade500, fontSize: 12),
               ),
               Text(
                 value,
@@ -280,12 +250,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   // Membuat kartu menu berbentuk kotak.
-  Widget _menu(
-    IconData icon,
-    String title,
-    String subtitle,
-    Color color,
-  ) {
+  Widget _menu(IconData icon, String title, String subtitle, Color color) {
     return _card(
       height: 145,
       child: Column(
@@ -295,17 +260,11 @@ class HomeScreen extends StatelessWidget {
           const Spacer(),
           Text(
             title,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-            ),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
           ),
           Text(
             subtitle,
-            style: TextStyle(
-              color: Colors.grey.shade500,
-              fontSize: 12,
-            ),
+            style: TextStyle(color: Colors.grey.shade500, fontSize: 12),
           ),
         ],
       ),
@@ -313,12 +272,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   // Membuat menu pesanan berbentuk horizontal.
-  Widget _wideMenu(
-    IconData icon,
-    String title,
-    String subtitle,
-    Color color,
-  ) {
+  Widget _wideMenu(IconData icon, String title, String subtitle, Color color) {
     return _card(
       child: Row(
         children: [
@@ -337,10 +291,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 Text(
                   subtitle,
-                  style: TextStyle(
-                    color: Colors.grey.shade500,
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: Colors.grey.shade500, fontSize: 12),
                 ),
               ],
             ),
@@ -364,19 +315,12 @@ class HomeScreen extends StatelessWidget {
         color: color.withOpacity(.1),
         borderRadius: BorderRadius.circular(14),
       ),
-      child: Icon(
-        icon,
-        color: color,
-        size: 25,
-      ),
+      child: Icon(icon, color: color, size: 25),
     );
   }
 
   // Card umum yang digunakan oleh statistik dan menu.
-  Widget _card({
-    required Widget child,
-    double? height,
-  }) {
+  Widget _card({required Widget child, double? height}) {
     return Container(
       height: height,
       padding: const EdgeInsets.all(16),
